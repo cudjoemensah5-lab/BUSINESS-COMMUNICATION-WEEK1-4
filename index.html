@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGEC 103 – Business Communication Examination Hub | HangOut Publications × UPSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   DESIGN TOKENS — SLATE BLUE · SILVER · ELECTRIC BLUE
+══════════════════════════════════════════════════════ */
+:root {
+  /* Core palette */
+  --white:        #ffffff;
+  --off-white:    #f8f9fc;
+  --surface:      #f1f4f9;
+  --surface-mid:  #e8edf5;
+  --surface-deep: #dde4f0;
+
+  /* Slate blues */
+  --slate-50:     #f0f3f9;
+  --slate-100:    #dde4f0;
+  --slate-200:    #b8c5dc;
+  --slate-300:    #8fa3c0;
+  --slate-400:    #6282a8;
+  --slate-500:    #3d6090;
+  --slate-600:    #2a4a73;
+  --slate-700:    #1e3555;
+  --slate-800:    #142440;
+  --slate-900:    #0c1828;
+
+  /* Silver */
+  --silver-100:   #f4f5f7;
+  --silver-200:   #e4e7ec;
+  --silver-300:   #cdd1db;
+  --silver-400:   #adb4c2;
+  --silver-500:   #8892a4;
+  --silver-600:   #636e80;
+
+  /* Electric blue accents */
+  --electric:     #0066ff;
+  --electric-mid: #0052cc;
+  --electric-deep:#003d99;
+  --electric-pale:#e6f0ff;
+  --electric-glow:rgba(0,102,255,0.15);
+  --electric-rim: rgba(0,102,255,0.3);
+
+  /* Semantic */
+  --text-primary:   var(--slate-800);
+  --text-secondary: var(--slate-500);
+  --text-muted:     var(--slate-300);
+  --border:         var(--silver-200);
+  --border-mid:     var(--silver-300);
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(14,30,58,0.07), 0 1px 2px rgba(14,30,58,0.05);
+  --shadow-md:  0 4px 16px rgba(14,30,58,0.1), 0 2px 6px rgba(14,30,58,0.06);
+  --shadow-lg:  0 12px 40px rgba(14,30,58,0.14), 0 4px 16px rgba(14,30,58,0.08);
+  --shadow-xl:  0 24px 64px rgba(14,30,58,0.18), 0 8px 24px rgba(14,30,58,0.1);
+  --shadow-blue:0 8px 32px rgba(0,102,255,0.2), 0 2px 8px rgba(0,102,255,0.12);
+}
+
+/* ── RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--off-white);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── BACKGROUND GEOMETRY ──────────────────────────── */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+/* Large soft gradient circles */
+.bg-layer::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,102,255,0.05) 0%, transparent 70%);
+  top: -300px; right: -200px;
+  animation: bg-drift1 18s ease-in-out infinite alternate;
+}
+.bg-layer::after {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(62,96,144,0.07) 0%, transparent 70%);
+  bottom: -200px; left: -150px;
+  animation: bg-drift2 22s ease-in-out infinite alternate;
+}
+@keyframes bg-drift1 { 0%{transform:translate(0,0)} 100%{transform:translate(-40px,40px)} }
+@keyframes bg-drift2 { 0%{transform:translate(0,0)} 100%{transform:translate(30px,-30px)} }
+
+/* Subtle grid pattern */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(62,96,144,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62,96,144,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── TOP ACCENT BAR ───────────────────────────────── */
+.accent-bar {
+  position: relative; z-index: 20;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--slate-600) 0%,
+    var(--electric) 35%,
+    var(--slate-400) 65%,
+    var(--electric-mid) 100%
+  );
+  animation: bar-shimmer 4s ease-in-out infinite alternate;
+}
+@keyframes bar-shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ── MASTHEAD ─────────────────────────────────────── */
+.masthead {
+  position: relative; z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.masthead-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1100px; margin: 0 auto;
+  padding: 16px 28px; gap: 20px;
+}
+.masthead-brand { display: flex; align-items: center; gap: 14px; }
+
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--slate-700) 0%, var(--slate-500) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-md);
+  position: relative; overflow: hidden;
+}
+.brand-mark::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+
+.brand-text h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem; font-weight: 700;
+  color: var(--slate-800); letter-spacing: -0.2px;
+}
+.brand-text p {
+  font-size: 0.72rem; color: var(--text-secondary);
+  margin-top: 1px; font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.3px;
+}
+
+.masthead-right { display: flex; align-items: center; gap: 12px; }
+.pub-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--slate-50); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 14px;
+}
+.pub-chip .pc-icon { font-size: 1.1rem; }
+.pub-chip .pc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--slate-500);
+}
+.upsa-chip {
+  background: var(--electric-pale); border: 1px solid var(--electric-rim);
+  border-radius: 8px; padding: 7px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--electric-mid); font-weight: 500;
+}
+
+/* ── SCREENS ──────────────────────────────────────── */
+.screen { display: none; position: relative; z-index: 5; padding: 40px 20px 80px; }
+.screen.active {
+  display: block;
+  animation: screen-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+.wrap-sm { max-width: 560px; margin: 0 auto; }
+.wrap-md { max-width: 720px; margin: 0 auto; }
+
+/* ── HOME SCREEN ──────────────────────────────────── */
+.home-hero {
+  text-align: center; padding: 48px 20px 44px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--electric-pale); border: 1px solid var(--electric-rim);
+  color: var(--electric-mid); border-radius: 100px;
+  padding: 5px 16px; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 20px; font-weight: 500;
+}
+.hero-eyebrow::before { content: '●'; font-size: 0.5rem; animation: dot-pulse 2s infinite; }
+@keyframes dot-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800; line-height: 1.08;
+  color: var(--slate-800); letter-spacing: -1.5px;
+  margin-bottom: 14px;
+}
+.hero-title .accent { color: var(--electric); position: relative; }
+.hero-title .accent::after {
+  content: '';
+  position: absolute; bottom: 2px; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--electric), transparent);
+  border-radius: 2px;
+}
+
+.hero-sub {
+  font-size: 1rem; color: var(--text-secondary);
+  max-width: 480px; margin: 0 auto;
+}
+
+/* Divider */
+.h-rule {
+  height: 1px; margin: 32px 0;
+  background: linear-gradient(90deg, transparent, var(--border-mid), transparent);
+}
+
+/* Module grid */
+.modules-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+  margin: 32px 0;
+}
+@media (max-width: 680px) { .modules-grid { grid-template-columns: 1fr; } }
+
+.module-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; cursor: pointer; overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm); position: relative;
+}
+.module-card:hover {
+  border-color: var(--electric-rim);
+  box-shadow: var(--shadow-blue), var(--shadow-md);
+  transform: translateY(-4px);
+}
+.module-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--electric) 0%, var(--slate-400) 100%);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 16px 16px 0 0;
+}
+.module-card:hover::before { transform: scaleX(1); }
+
+.mc-header {
+  padding: 22px 22px 14px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.mc-week-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase;
+  background: var(--slate-50); border: 1px solid var(--border);
+  color: var(--slate-500); padding: 4px 10px; border-radius: 6px;
+  font-weight: 500;
+}
+.mc-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 3.5rem; font-weight: 800;
+  color: var(--surface-deep); line-height: 1;
+  letter-spacing: -3px;
+  transition: color 0.3s;
+}
+.module-card:hover .mc-num { color: var(--electric-pale); }
+
+.mc-body { padding: 0 22px 18px; }
+.mc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--slate-800); line-height: 1.3;
+  margin-bottom: 8px; letter-spacing: -0.3px;
+}
+.mc-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px; }
+
+.mc-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.mc-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--slate-500); padding: 3px 9px; border-radius: 4px;
+}
+
+.mc-footer {
+  padding: 12px 22px; background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.mc-status { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-secondary); }
+.mc-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.5); animation: pulse-green 2s infinite; }
+@keyframes pulse-green { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.mc-cta {
+  font-size: 0.75rem; font-weight: 600; color: var(--electric);
+  display: flex; align-items: center; gap: 4px;
+  transition: gap 0.2s;
+}
+.module-card:hover .mc-cta { gap: 8px; }
+
+.hub-footnote {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 8px;
+}
+
+/* ── BUTTONS ──────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border: none; border-radius: 10px;
+  cursor: pointer; font-size: 0.92rem; font-weight: 600;
+  letter-spacing: -0.1px; transition: all 0.22s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none; white-space: nowrap;
+}
+.btn-electric {
+  background: var(--electric);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,102,255,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-electric:hover {
+  background: var(--electric-mid);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,102,255,0.4);
+}
+.btn-slate {
+  background: var(--slate-700); color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.btn-slate:hover { background: var(--slate-800); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.btn-outline {
+  background: var(--white); color: var(--slate-600);
+  border: 1px solid var(--border-mid);
+  box-shadow: var(--shadow-sm);
+}
+.btn-outline:hover { border-color: var(--electric-rim); color: var(--electric); background: var(--electric-pale); }
+.btn-ghost {
+  background: transparent; color: var(--text-secondary);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.btn-ghost:hover { background: var(--surface); color: var(--slate-700); }
+.btn-danger { background: #dc2626; color: #fff; box-shadow: 0 4px 14px rgba(220,38,38,0.25); }
+.btn-danger:hover { background: #b91c1c; transform: translateY(-1px); }
+.btn-success { background: #16a34a; color: #fff; }
+.btn-success:hover { background: #15803d; transform: translateY(-1px); }
+.btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
+.btn-sm { padding: 8px 16px; font-size: 0.82rem; border-radius: 8px; }
+.btn-full { width: 100%; }
+
+/* ── LANDING ──────────────────────────────────────── */
+.landing-hero { text-align: center; padding: 44px 0 32px; }
+.week-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--electric-pale); border: 1px solid var(--electric-rim);
+  color: var(--electric-mid); border-radius: 100px;
+  padding: 6px 18px; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 18px; font-weight: 500;
+}
+.landing-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 800; color: var(--slate-800);
+  letter-spacing: -1px; line-height: 1.15; margin-bottom: 8px;
+}
+.landing-sub { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* Specs strip */
+.specs-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm); margin: 28px 0;
+}
+.spec-block {
+  padding: 18px 14px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.spec-block:last-child { border-right: none; }
+.sb-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+.sb-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem; font-weight: 800; color: var(--slate-800);
+  display: block; line-height: 1;
+}
+.sb-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-secondary); display: block; margin-top: 4px;
+}
+
+.btn-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.back-row { text-align: center; margin-top: 14px; }
+.back-row a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: var(--text-muted); text-decoration: none;
+  letter-spacing: 1px;
+}
+.back-row a:hover { color: var(--electric); }
+.hint-text {
+  text-align: center; margin-top: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── CARD CONTAINERS ──────────────────────────────── */
+.glass-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg);
+  overflow: hidden; position: relative;
+}
+.glass-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--electric), var(--slate-400), var(--electric-mid));
+}
+
+.card-head {
+  padding: 22px 28px; background: var(--slate-800);
+  display: flex; align-items: center; gap: 14px;
+}
+.card-head h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--white); letter-spacing: -0.3px;
+}
+.card-head p { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+.ch-icon { font-size: 1.4rem; }
+
+.card-body { padding: 28px; }
+
+/* ── FORM COMPONENTS ──────────────────────────────── */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--slate-500); margin-bottom: 7px;
+}
+.field input, .field select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border-mid);
+  border-radius: 10px; background: var(--white);
+  color: var(--slate-800); font-size: 0.93rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--electric);
+  box-shadow: 0 0 0 3px var(--electric-glow);
+}
+.field select option { background: var(--white); color: var(--slate-800); }
+
+/* Token reveal */
+.token-box {
+  background: var(--slate-800); border: 1.5px solid var(--electric-rim);
+  border-radius: 12px; padding: 18px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  cursor: pointer; margin: 16px 0; text-align: center;
+  transition: all 0.25s;
+}
+.token-box:hover { border-color: var(--electric); box-shadow: 0 0 0 3px var(--electric-glow); }
+.token-box .tv {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.9rem; font-weight: 500; letter-spacing: 8px;
+  color: var(--electric); text-shadow: 0 0 20px rgba(0,102,255,0.4);
+}
+.token-hint {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-muted); text-align: center; display: block; margin-bottom: 12px;
+}
+.token-input-row { display: flex; gap: 10px; }
+.token-input-row input {
+  flex: 1; font-family: 'JetBrains Mono', monospace !important;
+  font-size: 1.3rem !important; letter-spacing: 6px; text-align: center; text-transform: uppercase;
+}
+
+.field-error { color: #dc2626; font-size: 0.8rem; margin-top: 6px; display: none; }
+
+/* ── INSTRUCTIONS ─────────────────────────────────── */
+.inst-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg);
+  overflow: hidden; max-width: 660px; margin: 0 auto;
+  position: relative;
+}
+.inst-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--electric), var(--slate-400));
+}
+.inst-head {
+  background: var(--slate-800); padding: 20px 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.inst-head h2 { font-family: 'Syne', sans-serif; color: var(--white); font-size: 1.15rem; font-weight: 700; }
+.inst-body { padding: 26px 28px; }
+
+.rules-list { list-style: none; counter-reset: r; }
+.rules-list li {
+  counter-increment: r;
+  display: flex; gap: 14px; padding: 11px 0;
+  border-bottom: 1px solid var(--border); font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;
+}
+.rules-list li:last-child { border-bottom: none; }
+.rules-list li::before {
+  content: counter(r); flex-shrink: 0;
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--electric-pale); border: 1px solid var(--electric-rim);
+  color: var(--electric-mid); display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500;
+  margin-top: 1px;
+}
+.rules-list li strong { color: var(--slate-800); }
+
+.student-preview {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  font-size: 0.85rem; color: var(--text-secondary);
+  margin: 16px 0; line-height: 1.8;
+}
+
+/* ── EXAM TOPBAR ──────────────────────────────────── */
+.exam-topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--white); border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 60px; gap: 20px;
+}
+.tb-timer { display: flex; flex-direction: column; }
+.tb-timer-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.tb-clock {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.45rem; font-weight: 500; color: var(--slate-800); letter-spacing: 2px;
+  line-height: 1;
+}
+.tb-clock.urgent { color: #dc2626; animation: urg-blink 0.9s infinite; }
+@keyframes urg-blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.tb-bar-wrap { flex: 1; }
+.tb-bar-track { height: 5px; background: var(--surface-deep); border-radius: 3px; overflow: hidden; }
+.tb-bar-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--electric-mid), var(--electric));
+  transition: width 0.6s linear; position: relative;
+}
+.tb-bar-fill::after {
+  content: ''; position: absolute; right: 0; top: -2px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--electric);
+  box-shadow: 0 0 8px rgba(0,102,255,0.6);
+}
+.tb-qinfo { text-align: right; }
+.tb-q-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.tb-q-num { font-family: 'Syne', sans-serif; color: var(--slate-800); font-size: 1rem; font-weight: 700; letter-spacing: -0.3px; }
+
+/* ── QUESTION CARD ────────────────────────────────── */
+#screen-exam { padding-top: 82px; }
+.q-wrap { max-width: 800px; margin: 0 auto; }
+
+.q-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.q-card-head {
+  padding: 16px 26px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.qch-left {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--slate-500);
+}
+.qch-right { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-muted); }
+
+.q-card-body { padding: 28px 28px 24px; }
+.q-type-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 2px;
+  background: var(--electric-pale); border: 1px solid var(--electric-rim);
+  color: var(--electric-mid); padding: 3px 10px; border-radius: 6px;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.q-stem {
+  font-size: 1.05rem; color: var(--slate-800); line-height: 1.7;
+  font-weight: 500; margin-bottom: 24px;
+}
+
+/* MCQ options */
+.mcq-list { display: flex; flex-direction: column; gap: 10px; }
+.mcq-opt {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 13px 16px; border-radius: 10px;
+  border: 1.5px solid var(--border-mid);
+  background: var(--white); cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--text-secondary); font-size: 0.93rem;
+}
+.mcq-opt:hover { border-color: var(--electric-rim); background: var(--electric-pale); color: var(--slate-800); transform: translateX(3px); }
+.mcq-opt.selected { border-color: var(--electric); background: var(--electric-pale); color: var(--slate-800); }
+.mcq-opt.correct { border-color: #22c55e; background: #f0fdf4; color: #15803d; }
+.mcq-opt.wrong   { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
+.opt-idx {
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+  background: var(--slate-100); border: 1px solid var(--border);
+  color: var(--slate-500); display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.75rem;
+  transition: all 0.2s;
+}
+.mcq-opt.selected .opt-idx { background: var(--electric); color: var(--white); border-color: var(--electric); }
+.mcq-opt:hover .opt-idx { border-color: var(--electric-rim); color: var(--electric-mid); }
+
+/* Theory */
+.theory-notice {
+  background: rgba(0,102,255,0.05); border: 1px solid var(--electric-rim);
+  border-radius: 8px; padding: 10px 14px; margin-bottom: 14px;
+  font-size: 0.82rem; color: var(--electric-mid);
+}
+.theory-ta {
+  width: 100%; min-height: 180px; padding: 14px;
+  border: 1.5px solid var(--border-mid); border-radius: 10px;
+  background: var(--white); color: var(--slate-800);
+  font-size: 0.93rem; font-family: 'Plus Jakarta Sans', sans-serif;
+  resize: vertical; line-height: 1.7; transition: border-color 0.2s;
+  outline: none;
+}
+.theory-ta:focus { border-color: var(--electric); box-shadow: 0 0 0 3px var(--electric-glow); }
+.char-note {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+  color: var(--text-muted); text-align: right; display: block; margin-top: 5px;
+}
+
+.q-card-foot {
+  padding: 16px 28px; background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 10px;
+}
+
+/* ── RESULTS ──────────────────────────────────────── */
+.result-wrap { max-width: 760px; margin: 0 auto; }
+
+.result-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-xl); overflow: hidden;
+}
+
+.result-head {
+  background: var(--slate-800); padding: 28px 36px; text-align: center;
+  border-bottom: 3px solid var(--electric);
+}
+.rh-inst {
+  font-family: 'JetBrains Mono', monospace;
+  color: rgba(255,255,255,0.4); font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;
+}
+.rh-course {
+  font-family: 'Syne', sans-serif;
+  color: var(--white); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+}
+.rh-type {
+  font-family: 'JetBrains Mono', monospace;
+  color: rgba(255,255,255,0.35); font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 4px;
+}
+
+.result-body { padding: 32px 36px; }
+
+/* Student info */
+.student-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  margin-bottom: 24px; font-size: 0.85rem;
+}
+.sg-cell { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.sg-cell:nth-child(odd) { border-right: 1px solid var(--border); background: var(--surface); }
+.sg-cell:last-child, .sg-cell:nth-last-child(2) { border-bottom: none; }
+.sg-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 3px; }
+.sg-val { font-weight: 600; color: var(--slate-800); }
+
+/* Score panel */
+.score-panel {
+  display: flex; gap: 0; margin-bottom: 24px;
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+}
+.score-grade {
+  background: var(--slate-800); padding: 24px 28px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 120px;
+}
+.sg-letter {
+  font-family: 'Syne', sans-serif; font-size: 4.5rem; font-weight: 800;
+  color: var(--electric); line-height: 1; text-shadow: 0 0 30px rgba(0,102,255,0.5);
+}
+.sg-label { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 2px; color: rgba(255,255,255,0.35); text-transform: uppercase; margin-top: 4px; }
+.score-stats { flex: 1; display: grid; grid-template-columns: repeat(3,1fr); }
+.ss-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 18px 10px; border-left: 1px solid var(--border); text-align: center;
+}
+.ss-val { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--slate-800); }
+.ss-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+/* Grade remark */
+.grade-remark {
+  background: linear-gradient(135deg, var(--slate-800) 0%, var(--slate-700) 100%);
+  border: 1px solid var(--electric-rim); border-radius: 12px;
+  padding: 20px 24px; margin: 20px 0;
+}
+.grade-remark p { color: rgba(255,255,255,0.85); font-size: 0.93rem; line-height: 1.85; }
+.grade-remark small { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 2px; color: var(--electric); display: block; margin-top: 10px; text-transform: uppercase; }
+
+/* Answer breakdown */
+.breakdown-title {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--slate-800); margin: 24px 0 14px; letter-spacing: -0.3px;
+  display: flex; align-items: center; gap: 8px;
+}
+.ans-row { border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; font-size: 0.84rem; line-height: 1.6; }
+.ans-ok  { background: #f0fdf4; border: 1px solid #86efac; }
+.ans-err { background: #fef2f2; border: 1px solid #fca5a5; }
+.ar-q    { font-weight: 600; color: var(--slate-800); margin-bottom: 3px; }
+.ar-yours { color: var(--text-secondary); }
+.ar-correct { color: #15803d; font-weight: 600; }
+
+/* Theory */
+.theory-section { margin-top: 24px; }
+.t-q-block { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+.tqb-head {
+  background: var(--slate-50); padding: 10px 16px; border-bottom: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--slate-500);
+}
+.tqb-q { padding: 12px 16px; color: var(--slate-800); font-weight: 600; font-size: 0.9rem; }
+.tqb-a { padding: 10px 16px; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; }
+.tqb-model {
+  background: var(--electric-pale); border-top: 1px solid var(--electric-rim);
+  padding: 12px 16px; font-size: 0.82rem; color: var(--slate-700); line-height: 1.7;
+}
+.tqb-model strong { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--electric-mid); display: block; margin-bottom: 6px; }
+
+.result-actions {
+  padding: 20px 36px; background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+}
+
+/* ── LOCKED ───────────────────────────────────────── */
+.locked-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg);
+  max-width: 460px; margin: 60px auto; overflow: hidden; text-align: center;
+}
+.locked-head { background: #dc2626; padding: 20px; }
+.locked-head h2 { font-family: 'Syne', sans-serif; color: var(--white); font-size: 1.3rem; font-weight: 800; }
+.locked-body { padding: 32px; color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem; }
+
+/* ── MOTIV MODAL ──────────────────────────────────── */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(14,30,58,0.65); z-index: 2000;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop.show { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: 18px;
+  box-shadow: var(--shadow-xl), 0 0 0 1px var(--border);
+  max-width: 460px; width: 90%; overflow: hidden;
+  animation: modal-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modal-pop { from{transform:scale(0.88);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-head { background: var(--slate-800); padding: 18px 24px; border-bottom: 2px solid var(--electric); }
+.modal-head h3 { font-family: 'Syne', sans-serif; color: var(--white); font-size: 1.1rem; font-weight: 700; }
+.modal-body { padding: 20px 24px; }
+.modal-lang { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 2px; color: var(--electric-mid); text-transform: uppercase; margin-bottom: 8px; }
+.modal-quote { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.8; margin-bottom: 16px; }
+.modal-foot { padding: 14px 24px; background: var(--surface); border-top: 1px solid var(--border); text-align: right; }
+
+/* ── SECURITY ALERT ───────────────────────────────── */
+.sec-alert {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(220,38,38,0.97);
+  align-items: center; justify-content: center; flex-direction: column;
+  text-align: center; padding: 40px;
+}
+.sec-alert.show { display: flex; }
+.sec-alert h1 { font-family: 'Syne', sans-serif; font-size: 2.4rem; color: var(--white); margin-bottom: 14px; animation: shake 0.3s infinite; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.sec-alert p { font-size: 1rem; color: rgba(255,255,255,0.75); max-width: 440px; line-height: 1.7; }
+
+/* ── PRINT ────────────────────────────────────────── */
+@media print {
+  .bg-layer, .bg-grid, .accent-bar, .masthead, .exam-topbar,
+  #screen-home, #screen-landing, #screen-register, #screen-token-login,
+  #screen-instructions, #screen-exam, .modal-backdrop, .sec-alert { display: none !important; }
+  #screen-results { display: block !important; padding: 0 !important; }
+  .result-card { box-shadow: none !important; border: 1px solid #ccc; }
+  .result-actions { display: none !important; }
+  body { background: white !important; }
+}
+@media (max-width: 620px) {
+  .specs-strip { grid-template-columns: repeat(2,1fr); }
+  .score-panel { flex-direction: column; }
+  .student-grid { grid-template-columns: 1fr; }
+  .sg-cell:nth-child(odd) { border-right: none; }
+  .sg-cell:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+  .result-body { padding: 20px; }
+  .result-actions { padding: 16px; flex-direction: column; }
+  .btn-full-mobile { width: 100%; }
+  .card-head, .inst-head { padding: 18px 20px; }
+  .card-body { padding: 20px; }
+  .hero-title { letter-spacing: -0.8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div class="accent-bar"></div>
+
+<!-- ── MASTHEAD ───────────────────────────────────── -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-brand">
+      <div class="brand-mark">🎓</div>
+      <div class="brand-text">
+        <h1>BGEC 103 — Business Communication</h1>
+        <p>University of Professional Studies, Accra &nbsp;·&nbsp; 2025/2026</p>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="upsa-chip">UPSA</div>
+      <div class="pub-chip">
+        <span class="pc-icon">📚</span>
+        <span class="pc-label">HangOut Publications</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     HOME
+══════════════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="wrap">
+    <div class="home-hero">
+      <div class="hero-eyebrow">Examination Portal · BGEC 103</div>
+      <h1 class="hero-title">Business<br><span class="accent">Communication</span><br>Exam Hub</h1>
+      <p class="hero-sub">Select your weekly module below to register, generate your token, and begin your assessment.</p>
+    </div>
+
+    <div class="h-rule"></div>
+
+    <div class="modules-grid">
+      <!-- Week 1 -->
+      <div class="module-card" onclick="selectWeek(1)">
+        <div class="mc-header">
+          <span class="mc-week-badge">Week 01</span>
+          <span class="mc-num">01</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">Foundations of Business Communication</div>
+          <div class="mc-desc">History, definitions, types and core functions of business communication</div>
+          <div class="mc-pills">
+            <span class="mc-pill">35 MCQ</span>
+            <span class="mc-pill">5 Theory</span>
+            <span class="mc-pill">30 min</span>
+            <span class="mc-pill">Token Required</span>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status"><span class="mc-status-dot"></span>Available</span>
+          <span class="mc-cta">Start Exam →</span>
+        </div>
+      </div>
+
+      <!-- Week 2 -->
+      <div class="module-card" onclick="selectWeek(2)">
+        <div class="mc-header">
+          <span class="mc-week-badge">Week 02</span>
+          <span class="mc-num">02</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">The Nature of Business Communication</div>
+          <div class="mc-desc">Characteristics, barriers, channels and principles of effective communication</div>
+          <div class="mc-pills">
+            <span class="mc-pill">35 MCQ</span>
+            <span class="mc-pill">5 Theory</span>
+            <span class="mc-pill">30 min</span>
+            <span class="mc-pill">Token Required</span>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status"><span class="mc-status-dot"></span>Available</span>
+          <span class="mc-cta">Start Exam →</span>
+        </div>
+      </div>
+
+      <!-- Week 3 -->
+      <div class="module-card" onclick="selectWeek(3)">
+        <div class="mc-header">
+          <span class="mc-week-badge">Week 03</span>
+          <span class="mc-num">03</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">Organisational Communication</div>
+          <div class="mc-desc">Internal structures, formal vs informal channels, directional flow of information</div>
+          <div class="mc-pills">
+            <span class="mc-pill">40 MCQ</span>
+            <span class="mc-pill">5 Theory</span>
+            <span class="mc-pill">50 min</span>
+            <span class="mc-pill">Token Required</span>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status"><span class="mc-status-dot"></span>Available</span>
+          <span class="mc-cta">Start Exam →</span>
+        </div>
+      </div>
+
+      <!-- Week 4 -->
+      <div class="module-card" onclick="selectWeek(4)">
+        <div class="mc-header">
+          <span class="mc-week-badge">Week 04</span>
+          <span class="mc-num">04</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">Professional Emails &amp; Memos</div>
+          <div class="mc-desc">Business writing formats, professional email etiquette, memo composition</div>
+          <div class="mc-pills">
+            <span class="mc-pill">40 MCQ</span>
+            <span class="mc-pill">5 Theory</span>
+            <span class="mc-pill">50 min</span>
+            <span class="mc-pill">Token Required</span>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status"><span class="mc-status-dot"></span>Available</span>
+          <span class="mc-cta">Start Exam →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hub-footnote">🔐 Independent token tracking per module &nbsp;·&nbsp; 3 attempts max &nbsp;·&nbsp; Security active</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     LANDING
+══════════════════════════════════════════════════ -->
+<div id="screen-landing" class="screen">
+  <div class="wrap-sm">
+    <div class="landing-hero">
+      <div class="week-chip" id="landing-badge">Week X Examination</div>
+      <h2 class="landing-title" id="landing-title">BGEC 103</h2>
+      <p class="landing-sub" id="landing-sub">Assessment · UPSA</p>
+    </div>
+    <div class="specs-strip">
+      <div class="spec-block"><span class="sb-icon">📝</span><span class="sb-val" id="spec-mcq">35</span><span class="sb-lbl">MCQ</span></div>
+      <div class="spec-block"><span class="sb-icon">✍️</span><span class="sb-val" id="spec-th">5</span><span class="sb-lbl">Theory</span></div>
+      <div class="spec-block"><span class="sb-icon">⏱️</span><span class="sb-val" id="spec-time">30 min</span><span class="sb-lbl">Time</span></div>
+      <div class="spec-block"><span class="sb-icon">🔒</span><span class="sb-val">3×</span><span class="sb-lbl">Attempts</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-electric" onclick="goTo('register')">Register &amp; Get Token →</button>
+      <button class="btn btn-outline" onclick="goTo('token-login')">I Have My Token</button>
+    </div>
+    <div class="h-rule"></div>
+    <div class="back-row"><a href="#" onclick="goTo('home')">← Back to Module Selection</a></div>
+    <div class="hint-text" style="margin-top:16px;">One question at a time · No back navigation · Auto-submit at timeout</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     REGISTER
+══════════════════════════════════════════════════ -->
+<div id="screen-register" class="screen">
+  <div class="wrap-sm">
+    <div class="glass-card">
+      <div class="card-head">
+        <span class="ch-icon">📋</span>
+        <div>
+          <h2>Student Registration</h2>
+          <p>Generate your unique examination token</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field"><label>Full Name *</label><input type="text" id="reg-name" placeholder="e.g. Kofi Asante Mensah"/></div>
+        <div class="field"><label>Student Index Number *</label><input type="text" id="reg-index" placeholder="e.g. UPSAxxx/xx/xxxx"/></div>
+        <div class="field">
+          <label>Programme *</label>
+          <select id="reg-prog">
+            <option value="">— Select Programme —</option>
+            <option>BA Business Administration</option><option>BSc Accounting</option>
+            <option>BSc Banking and Finance</option><option>BSc Marketing</option>
+            <option>BSc Human Resource Management</option><option>BSc Public Administration</option>
+            <option>BSc Information Technology</option><option>BSc Computer Science</option>
+            <option>BSc Environmental Management</option><option>BSc Real Estate Management</option>
+            <option>BSc Logistics and Supply Chain</option><option>LLB Law</option>
+            <option>BSc Economics</option><option>BSc Statistics</option>
+            <option>MBA</option><option>MPhil</option><option>Other</option>
+          </select>
+        </div>
+        <button class="btn btn-electric btn-full" onclick="generateToken()">Generate Examination Token</button>
+        <div id="token-display" style="display:none">
+          <div class="h-rule"></div>
+          <div class="token-box" onclick="copyToken()" id="token-val">
+            <span class="tv" id="token-text">———</span>
+            <span style="font-size:1rem;color:rgba(0,102,255,0.4)">📋</span>
+          </div>
+          <span class="token-hint">Click to copy · 3 attempts · Save securely</span>
+          <button class="btn btn-electric btn-full" onclick="proceedWithToken()">Proceed to Examination →</button>
+        </div>
+        <div class="field-error" id="reg-error"></div>
+        <div class="back-row" style="margin-top:16px;"><a href="#" onclick="goTo('landing')">← Back</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TOKEN LOGIN
+══════════════════════════════════════════════════ -->
+<div id="screen-token-login" class="screen">
+  <div class="wrap-sm">
+    <div class="glass-card">
+      <div class="card-head">
+        <span class="ch-icon">🔑</span>
+        <div>
+          <h2>Token Login</h2>
+          <p>Enter your token to access your examination</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field">
+          <label>Your Token</label>
+          <div class="token-input-row">
+            <input type="text" id="login-token" placeholder="XXXXXXX" maxlength="8" style="text-transform:uppercase;"/>
+            <button class="btn btn-electric" onclick="loginWithToken()">Enter →</button>
+          </div>
+        </div>
+        <div class="field-error" id="token-error"></div>
+        <div class="back-row" style="margin-top:16px;"><a href="#" onclick="goTo('landing')">← Back</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     INSTRUCTIONS
+══════════════════════════════════════════════════ -->
+<div id="screen-instructions" class="screen">
+  <div class="inst-card">
+    <div class="inst-head">
+      <span style="font-size:1.3rem">📜</span>
+      <h2>Examination Instructions</h2>
+    </div>
+    <div class="inst-body">
+      <ul class="rules-list">
+        <li>This exam contains <strong>MCQ and Theory questions</strong>, presented one at a time.</li>
+        <li><strong>MCQ questions are compulsory</strong> — you must select an answer before advancing.</li>
+        <li>Theory answers are submitted for <strong>lecturer review</strong>; model answers appear in results.</li>
+        <li>The exam <strong>auto-submits</strong> when time expires — manage your time carefully.</li>
+        <li>Do <strong>not switch tabs or minimise</strong> the window — security will trigger an alarm.</li>
+        <li>Do not use right-click, keyboard shortcuts, or open developer tools during the exam.</li>
+        <li>This is attempt <strong id="attempt-num">1</strong> of 3 for this module.</li>
+        <li>Results, grade, and full marking scheme appear <strong>immediately</strong> after submission.</li>
+      </ul>
+      <div class="student-preview" id="student-info-preview"></div>
+      <button class="btn btn-electric btn-full" onclick="startExam()">Begin Examination →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     EXAM
+══════════════════════════════════════════════════ -->
+<div id="screen-exam" class="screen">
+  <div class="exam-topbar">
+    <div class="tb-timer">
+      <span class="tb-timer-lbl">Time Remaining</span>
+      <span class="tb-clock" id="timer-display">30:00</span>
+    </div>
+    <div class="tb-bar-wrap">
+      <div class="tb-bar-track">
+        <div class="tb-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="tb-qinfo">
+      <div class="tb-q-lbl">Question</div>
+      <div class="tb-q-num" id="q-counter">1 / 40</div>
+    </div>
+  </div>
+
+  <div class="q-wrap">
+    <div class="q-card">
+      <div class="q-card-head">
+        <span class="qch-left" id="q-num-label">Q1 of 40</span>
+        <span class="qch-right" id="q-answered-label">0 answered</span>
+      </div>
+      <div class="q-card-body">
+        <span class="q-type-tag" id="q-type-tag">Multiple Choice</span>
+        <div class="q-stem" id="q-text"></div>
+        <div id="q-answer-area"></div>
+      </div>
+      <div class="q-card-foot">
+        <button class="btn btn-outline" id="btn-next" onclick="nextQuestion()">Next →</button>
+        <button class="btn btn-danger" id="btn-submit" style="display:none" onclick="confirmSubmit()">Submit Exam ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     RESULTS
+══════════════════════════════════════════════════ -->
+<div id="screen-results" class="screen">
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="result-head">
+        <div class="rh-inst">University of Professional Studies, Accra (UPSA)</div>
+        <div class="rh-course" id="result-course-title">BGEC 103 — Business Communication</div>
+        <div class="rh-type">Mid-Semester Examination Result Sheet</div>
+      </div>
+      <div class="result-body">
+        <div class="student-grid" id="student-result-table"></div>
+        <div class="score-panel">
+          <div class="score-grade">
+            <div class="sg-letter" id="grade-letter">A</div>
+            <div class="sg-label" id="grade-badge-text">DISTINCTION</div>
+          </div>
+          <div class="score-stats">
+            <div class="ss-cell"><span class="ss-val" id="stat-score">0/35</span><span class="ss-lbl">MCQ Score</span></div>
+            <div class="ss-cell"><span class="ss-val" id="stat-pct">0%</span><span class="ss-lbl">Percentage</span></div>
+            <div class="ss-cell"><span class="ss-val" id="stat-time">—</span><span class="ss-lbl">Time Used</span></div>
+          </div>
+        </div>
+        <div class="grade-remark">
+          <p id="grade-remark-text"></p>
+          <small>— HangOut Publications × UPSA</small>
+        </div>
+        <div class="breakdown-title">📋 MCQ Marking Scheme</div>
+        <div id="mcq-breakdown"></div>
+        <div class="theory-section" id="theory-review-section"></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-slate" onclick="window.print()">🖨️ Print Results</button>
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📱 Share via WhatsApp</button>
+        <button class="btn btn-outline" onclick="goTo('home')">← Return to Hub</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     LOCKED
+══════════════════════════════════════════════════ -->
+<div id="screen-locked" class="screen">
+  <div class="locked-card">
+    <div class="locked-head"><h2>🔐 Access Locked</h2></div>
+    <div class="locked-body">
+      <p style="font-size:2rem;margin-bottom:16px">⛔</p>
+      <p>All <strong>3 attempts</strong> for this module have been exhausted.<br><br>
+      Contact <strong>HangOut Publications</strong> to request additional access.<br><br>
+      <a href="https://wa.me/233000000000" style="color:var(--electric)">WhatsApp: +233 XXX XXX XXXX</a></p>
+      <br>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('home')" style="margin-top:8px">← Back to Hub</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MOTIVATION MODAL
+══════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="motiv-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>💡 A Message From the Faculty</h3></div>
+    <div class="modal-body">
+      <div class="modal-lang" id="motiv-lang"></div>
+      <div class="modal-quote" id="motiv-quote"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-electric btn-sm" onclick="closeMotiv()">Continue Examination →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECURITY ALERT
+══════════════════════════════════════════════════ -->
+<div class="sec-alert" id="sec-alert">
+  <div style="font-size:3rem;margin-bottom:12px">⚠️</div>
+  <h1>Security Violation</h1>
+  <p>An irregular activity was detected and logged. Please return to your examination immediately. Repeated violations will trigger automatic submission.</p>
+  <br>
+  <button class="btn btn-outline" onclick="dismissAlert()" style="margin-top:12px;border-color:rgba(255,255,255,0.3);color:white;">Return to Examination</button>
+</div>
+
+<script>
+const week1MCQ = [
+  {q:"The Latin root of 'communication' (communicare) means:",opts:["To speak loudly","To share or make common","To transmit data","To write formally"],ans:1},
+  {q:"Which BEST defines business communication?",opts:["Writing personal diaries in the office","Exchange of information, ideas and messages within or outside an organization to achieve business objectives","Communicating only with external customers","Sending emails between friends"],ans:1},
+  {q:"According to Little (1977), business communication is the flow of:",opts:["Formal letters between departments","Information, perception, and understanding among persons involved in the business process","Data through digital channels","Verbal messages only"],ans:1},
+  {q:"Communication has been described as the _____ that holds the entire organization together.",opts:["Chain","Backbone","Glue","Foundation"],ans:2},
+  {q:"Which ancient civilizations first used clay tablets and papyrus for business communication?",opts:["Greece, Rome and Persia","Mesopotamia, Egypt and China","India, Japan and Korea","Spain, Portugal and France"],ans:1},
+  {q:"During which era did the printing press enable widespread dissemination of business information?",opts:["Ancient Trade Era","Medieval Period","Industrial Revolution (18th–19th centuries)","Digital Revolution"],ans:2},
+  {q:"The Telecommunication Era introduced which tools to business communication?",opts:["Social media and podcasts","Clay tablets and cuneiform writing","Telegraphs, telephones, and radio","Video conferencing and cloud storage"],ans:2},
+  {q:"Interpersonal communication is BEST described as:",opts:["Broadcasting to a mass audience","Message transaction between people working toward creating and sustaining shared meaning","Communication between different organizations","Digital communication via social media"],ans:1},
+  {q:"Small group communication is defined as communication:",opts:["When a speaker addresses thousands via TV","In one-on-one private conversations only","Between and among members of a team who meet for a common purpose","Only through written channels"],ans:2},
+  {q:"Which type of communication involves transmitting messages to a large audience through mediated channels like TV, radio, or the internet?",opts:["Interpersonal communication","Small group communication","Mass communication","Organizational communication"],ans:2},
+  {q:"A CEO delivering a keynote speech at an industry conference best illustrates:",opts:["Mass communication","Public communication","Interpersonal communication","Digital communication"],ans:1},
+  {q:"Organizational communication is described as communication:",opts:["Only between two managers","Limited to written memos between departments","With and among large, extended groups","Between a manager and one employee only"],ans:2},
+  {q:"The communication process begins with the:",opts:["Receiver","Feedback","Channel","Sender"],ans:3},
+  {q:"In the communication process, encoding refers to:",opts:["Choosing the right channel","Receiving a message from the sender","Converting an idea into words or gestures to convey meaning","Providing feedback to the sender"],ans:2},
+  {q:"Which is NOT one of the three basic communication codes?",opts:["Language (verbal code)","Paralanguage (vocal code)","Cultural code","Nonverbal cues (visual code)"],ans:2},
+  {q:"Paralanguage includes:",opts:["Written words in a business email","Tone of voice, pitch, rate, volume, and emphasis","Facial expressions and gestures only","The medium used to transmit messages"],ans:1},
+  {q:"The channel in the communication process refers to:",opts:["The content of the message","The medium through which a message is transmitted","The sender's intent","The receiver's understanding"],ans:1},
+  {q:"Which factor does NOT typically affect channel selection in business communication?",opts:["Importance/complexity of the message","The sender's favourite colour","Cost of the channel","Urgency of the message"],ans:1},
+  {q:"The receiver in the communication process is:",opts:["The person who creates the original message","The decider of the communication channel","The listener, reader, or observer","The controller of the context"],ans:2},
+  {q:"Decoding is defined as:",opts:["The process of creating and encoding a message","The process of choosing a communication channel","The verbal and nonverbal responses of the receiver","The process the receiver goes through in interpreting the exact meaning of a message"],ans:3},
+  {q:"Feedback in communication helps the sender to:",opts:["Determine the best channel","Know that the message has been received and understood","Encode messages more effectively","Choose communication style"],ans:1},
+  {q:"Without feedback in the communication process:",opts:["Communication becomes faster","The sender receives more information","The sender cannot confirm whether the message was correctly interpreted","The receiver understands the message better"],ans:2},
+  {q:"Which type of context refers to the setting or environment where communication takes place?",opts:["Historical context","Cultural context","Physical context","Social context"],ans:2},
+  {q:"Cultural context in communication is influenced by:",opts:["The location of the office","The equipment used for communication","Shared beliefs, values, and norms of the participants","The speed of message transmission"],ans:2},
+  {q:"Psychological context in communication includes:",opts:["The physical environment where communication takes place","The relationship between communicators","Mental and emotional states including mood, biases, and assumptions","Prior historical interactions"],ans:2},
+  {q:"A press release announcing a new product launch is an example of:",opts:["Internal interpersonal communication","Business communication (organizational example)","Personal communication","Mass entertainment"],ans:1},
+  {q:"The Objective-Based Definition of business communication focuses on:",opts:["The medium used for communication","Personal relationships","Facilitating organizational goals such as improving productivity","The historical development of communication"],ans:2},
+  {q:"The business communication process provides:",opts:["A list of channels to avoid","A road map for achieving effective communication","A history of business communication","Rules for personal communication only"],ans:1},
+  {q:"Effective encoding means using:",opts:["Technical jargon to impress","As many messages as possible","Familiar and concrete words to ensure clarity","The most expensive communication channel"],ans:2},
+  {q:"Social context in communication refers to:",opts:["The physical environment","Technological tools used","The relationship between communicators including roles, statuses, and social dynamics","Prior experiences of communicators"],ans:2},
+  {q:"A sales pitch delivered to a prospective client is an example of the:",opts:["Internal communication example","Objective-Based Definition example of business communication","Interpersonal communication within a department","Non-verbal communication type"],ans:1},
+  {q:"The medieval period contributed to business communication through:",opts:["Developing the internet","Creating social media platforms","Using letters and messengers for business transactions and negotiations","Introducing video conferencing"],ans:2},
+  {q:"Which best illustrates organizational communication?",opts:["Two friends exchanging personal texts","A manager giving feedback to one employee only","A university launching a multi-channel campus-wide sustainability initiative","A student sending an email to a professor"],ans:2},
+  {q:"Functions of communication in business include:",opts:["Complicating business processes","Limiting information flow","Sharing information and developing relationships","Reducing the need for any meetings"],ans:2},
+  {q:"Historical context in the communication process refers to:",opts:["The physical setting of communication","The technology used in communication","The background or prior experiences that influence how a message is interpreted","The cultural norms of communicators"],ans:2}
+];
+const week1Theory = [
+  {q:"Explain the concept of business communication and trace its historical evolution from ancient times to the digital revolution.",model:"Business communication refers to the exchange of information, ideas, and messages within or outside an organization to achieve business objectives. Historically: (1) Ancient Trade Era (3000–500 BCE) — Mesopotamia, Egypt, and China used clay tablets, papyrus, cuneiform, and hieroglyphics for record-keeping. (2) Medieval Period — Trade via routes like the Silk Road relied on letters and messengers. (3) Industrial Revolution (18th–19th centuries) — Printing press enabled mass dissemination through newspapers and pamphlets. (4) Telecommunication Era — Telegraphs, telephones, and radio revolutionized speed and reach. (5) Digital Revolution — Email, internet, video conferencing, and social media transformed communication into a real-time global phenomenon."},
+  {q:"Describe the communication process and explain the role of each element in achieving effective communication.",model:"The communication process elements: (1) Sender/Encoder — Initiates communication by forming and encoding ideas into words or gestures. (2) Message — The idea encoded in verbal (language, paralanguage) or nonverbal codes. (3) Channel/Medium — The medium through which the message is transmitted (email, meeting, letter, etc.); selected based on urgency, cost, formality. (4) Receiver/Decoder — Listens, reads, decodes and interprets the message. (5) Feedback — The receiver's verbal/nonverbal response confirming understanding. (6) Context — Physical, cultural, social, historical, and psychological environment shaping interpretation."},
+  {q:"Identify and explain FOUR situations in which communication exists in a business organization, providing appropriate examples.",model:"(1) Interpersonal communication — Message transaction between individuals creating shared meaning. E.g., a marketing leader meeting a designer to discuss a campaign. (2) Small group communication — Among team members meeting for a common purpose. E.g., an executive board quarterly strategy session. (3) Mass communication — Messages to a large audience via mediated channels. E.g., a CEO using a live webcast for all employees. (4) Organizational communication — Communication with and among large extended groups. E.g., a university's multi-channel campus-wide initiative."},
+  {q:"Explain the three basic communication codes, giving relevant examples from a business context.",model:"(1) Language/Verbal Code — Spoken or written words used to communicate thoughts and emotions. E.g., a written business proposal sent to a supplier. (2) Paralanguage/Vocal Code — Vocal elements accompanying speech: tone, pitch, rate, volume, emphasis. E.g., a CEO's confident tone during a keynote inspires trust. (3) Nonverbal Cues/Visual Code — All intentional and unintentional non-written/spoken signals: facial expressions, eye contact, gestures, posture. E.g., maintaining eye contact in negotiations signals confidence and sincerity."},
+  {q:"Discuss the importance of feedback in the communication process with relevant examples.",model:"Feedback is the receiver's response to the sender's message — the final link in the communication chain. Importance: (1) Ensures messages are accurately interpreted — prevents misunderstandings. (2) Enables sender and receiver to reach a common understanding. (3) Without feedback, we only assume messages were received correctly. (4) Enables evaluation of message effectiveness and necessary adjustments. (5) Can be direct/immediate (verbal reply in a meeting) or indirect/delayed (email response). Example: A scholarship email prompting a student's question about deadlines is feedback that helps the department clarify and improve future communication."}
+];
+const week2MCQ = [
+  {q:"Which characteristic of business communication reflects the credibility and respectability of the sender?",opts:["Adaptability","Action Orientation","Professionalism","Conciseness"],ans:2},
+  {q:"Purposeful communication in business means the message is:",opts:["Always very long and detailed","Designed to achieve a specific, clear outcome","Only produced by managers","Random and unstructured"],ans:1},
+  {q:"Structured communication in business:",opts:["Uses only informal language","Organises information logically from introduction to conclusion for clarity","Avoids all planning","Is only used in emails"],ans:1},
+  {q:"Adaptability in business communication involves:",opts:["Using the same tone and style for all audiences","Adjusting tone, style, and content to suit different audiences, contexts, and purposes","Always communicating formally regardless of context","Avoiding non-verbal communication"],ans:1},
+  {q:"Action orientation in communication ensures that:",opts:["The sender speaks quickly","The message is very long","Recipients know exactly what to do next through clear instructions","Communication is always written"],ans:2},
+  {q:"Communication from subordinates to superiors is called:",opts:["Downward communication","Horizontal communication","External communication","Upward communication"],ans:3},
+  {q:"Downward communication flows:",opts:["Between employees at the same hierarchical level","From subordinates to superiors","From superiors to subordinates","From the company to external parties"],ans:2},
+  {q:"Horizontal communication occurs:",opts:["From the CEO to all employees","Between employees at the same hierarchical level","From employees to customers","From subordinates to superiors"],ans:1},
+  {q:"Formal communication in a business:",opts:["Includes casual chats and workplace gossip","Is always verbal","Follows official channels such as reports, memos, and policies","Is limited to WhatsApp messages"],ans:2},
+  {q:"Which type of communication includes body language, gestures, and facial expressions?",opts:["Oral communication (digital)","Written communication (non-digital)","Informal communication","Non-verbal visual communication"],ans:3},
+  {q:"Effective communication is defined as:",opts:["Sending as many messages as possible","The simultaneous, identical understanding of the content and intent of a message by sender and receiver","Communication that always uses formal language","Sending messages through digital channels only"],ans:1},
+  {q:"In ineffective communication, sender A sends message B but receiver C receives:",opts:["Message B","Message A","Message D (a different message)","No message at all"],ans:2},
+  {q:"Which is NOT identified as a benefit of effective communication?",opts:["Increased efficiency and high-quality goods and services","Facilitating innovation and competitive advantage","Eliminating the need for all meetings","Enabling organisations to respond to customer needs"],ans:2},
+  {q:"Barriers to effective communication are best described as:",opts:["Clear and concise messages","Interferences that have a negative impact on the communication process","Digital communication tools","The 7 Cs of communication"],ans:1},
+  {q:"Emotional disconnects in communication occur when:",opts:["Technology fails during a presentation","Messages are too long","Either the sender or receiver is emotionally upset, leading to misunderstanding","Communication channels are unavailable"],ans:2},
+  {q:"Perception in communication refers to:",opts:["The way people receive and interpret information from the environment","The clarity of a written message","The technology used in communication","The formality of business language"],ans:0},
+  {q:"Selective perception (selective hearing) refers to:",opts:["Using the best communication channel","Encoding messages precisely","Filtering what we see and hear based on our needs, motivation, experience, and background","Checking for accuracy in messages"],ans:2},
+  {q:"Stereotyping as a communication barrier involves:",opts:["Using standard message templates","Simplified and often inaccurate beliefs about the characteristics of groups of people","Providing structured communication","A formal way of communicating"],ans:1},
+  {q:"Semantics in communication refers to:",opts:["The speed of message delivery","The physical environment of communication","The study of meaning in communication","The feedback process"],ans:2},
+  {q:"Jargon in business communication is:",opts:["Always clear to all audiences","Required in all professional communication","The language of specialised terms used by a group or profession","A way to simplify communication for everyone"],ans:2},
+  {q:"Overusing jargon in communication can:",opts:["Improve understanding between all parties","Alienate listeners, even within your own field","Reduce the need for explanations","Speed up the communication process"],ans:1},
+  {q:"Distortion in communication:",opts:["Improves the accuracy of messages","Occurs mainly at the encoding and decoding stages","Only affects digital communication","Enhances the clarity of messages"],ans:1},
+  {q:"Filtering in communication is defined as:",opts:["Choosing the best communication channel","Cleaning messages for clarity","The intentional distortion of information to make it appear favourable to the recipient","The process of encoding messages"],ans:2},
+  {q:"Poor use of communication channels hinders communication when:",opts:["Face-to-face is used for urgent decisions","Information requiring instant feedback is sent through a slow written medium instead","The right channel matches the message purpose","Email is used for formal documentation"],ans:1},
+  {q:"One way to overcome communication barriers is to:",opts:["Avoid all feedback","Use only one communication channel","Understand people's frame of reference (field of experience)","Use maximum jargon in all messages"],ans:2},
+  {q:"Which does NOT belong among the 7 Cs of communication?",opts:["Clarity","Completeness","Complexity","Courtesy"],ans:2},
+  {q:"Clarity in the 7 Cs means:",opts:["Making messages as long as possible","Using the most complex language","Ensuring the message is easy to understand and free from ambiguity","Sending messages as quickly as possible"],ans:2},
+  {q:"Correctness in the 7 Cs of communication means:",opts:["Using the most formal language","Making messages brief","Being polite and respectful","Ensuring the accuracy of the information being conveyed"],ans:3},
+  {q:"Conciseness in the 7 Cs refers to:",opts:["Providing every possible detail regardless of relevance","Delivering the message efficiently, avoiding unnecessary words while retaining clarity","Using technical jargon for all professional communication","Being overly detailed for completeness"],ans:1},
+  {q:"Consideration in the 7 Cs involves:",opts:["Ignoring the audience's feelings","Using the most formal register always","Being mindful of the audience's perspective, emotions, and needs","Making messages as short as possible"],ans:2},
+  {q:"Concreteness in the 7 Cs means:",opts:["Using abstract language and generalisations","Ensuring the message is specific, clear, and backed by facts","Being overly courteous in all messages","Using only verbal communication"],ans:1},
+  {q:"Courtesy in the 7 Cs of communication involves:",opts:["Using harsh and direct language","Sending messages quickly without consideration","Being polite, respectful, and considerate in tone and word choice","Avoiding all informal language"],ans:2},
+  {q:"Adaptation in business communication means:",opts:["Using the same language for all types of audiences","Tailoring a message to a specific receiver","Avoiding all informal communication","Sending bulk messages to all stakeholders"],ans:1},
+  {q:"When adapting messages, the ideal approach is to:",opts:["Target only senior management","Use only formal written communication","Adapt the message to the lowest reader level tactfully, without offending higher-level audiences","Use technical language exclusively"],ans:2},
+  {q:"An organisation's communication climate reflects:",opts:["Only the CEO's communication style","The technology used for communication","Only formal communication channels","The organisation's culture, values, attitudes, and habits"],ans:3}
+];
+const week2Theory = [
+  {q:"Discuss FIVE characteristics of business communication, providing relevant examples for each.",model:"(1) Professionalism — Using formal language and proper grammar. E.g., a well-structured business report to stakeholders. (2) Purposefulness — Every message has a specific goal. E.g., a memo instructing employees on new procedures. (3) Structured Communication — Logical organisation from introduction to conclusion. E.g., a business proposal with clear sections. (4) Adaptability — Adjusting tone and style for different audiences. E.g., a technical report for engineers vs. an executive summary for the board. (5) Action Orientation — Clear calls to action. E.g., 'Please submit your reports by Friday 5 PM' instead of 'Submit reports soon.'"},
+  {q:"Explain the types of business communication based on direction and medium, with appropriate examples.",model:"By Direction: (1) Upward — Subordinates to superiors (e.g., employee progress reports to management). (2) Downward — Superiors to subordinates (e.g., CEO policy announcements). (3) Horizontal — Between employees at the same level (e.g., cross-departmental project emails). (4) External — With external parties (e.g., press releases to the public). By Medium: (1) Oral Non-Digital — Meetings, presentations (e.g., quarterly review meetings). (2) Oral Digital — Video conferencing, voice messages. (3) Written Non-Digital — Reports, contract agreements. (4) Written Digital — Emails, social media messages. (5) Non-Verbal — Body language, gestures, facial expressions."},
+  {q:"Distinguish between effective and ineffective communication, and explain THREE benefits of effective communication in an organisation.",model:"Effective Communication: Sender A transmits message B, receiver C receives message B — identical understanding achieved. Ineffective Communication: Sender A transmits message B but receiver C receives message D — different understanding, leading to misunderstanding and conflict. Benefits of Effective Communication: (1) Leads to increased efficiency and high-quality goods/services (e.g., Amazon uses clear communication to streamline order fulfillment). (2) Facilitates innovation for competitive advantage (e.g., regular brainstorming sessions enable creative product development). (3) Enables prompt response to customer and stakeholder needs (e.g., actively listening to feedback helps companies improve products and satisfaction)."},
+  {q:"Explain any FOUR barriers to effective communication and suggest ways to overcome each.",model:"(1) Emotions — Emotional disconnects prevent objective listening. Overcome by: setting aside emotions, requesting a short break to regain composure. (2) Perception/Stereotyping — Biased assumptions distort communication. Overcome by: understanding people's individual frame of reference, fostering an inclusive environment. (3) Semantics/Jargon — Specialised terms alienate non-experts. Overcome by: using plain language, explaining technical terms, adapting to audience expertise. (4) Filtering — Intentional distortion of information. Overcome by: being transparent, honest, and providing specific constructive feedback. (5) Poor Channel Use — Using the wrong medium. Overcome by: matching channel to message urgency and audience needs."},
+  {q:"Explain the 7 Cs of communication and provide a business example for EACH principle.",model:"(1) Clarity — Free from ambiguity. E.g., 'Sales are 10% below target; increase by 5% next quarter' instead of 'improve our numbers.' (2) Correctness — Accurate information. E.g., 'Operating for 15 years' not 'over 20 years.' (3) Completeness — All necessary information included. E.g., 'Submit the monthly financial report by Friday at 5 PM.' (4) Conciseness — No unnecessary words. E.g., 'Due to limited resources, we cannot proceed now.' (5) Consideration — Audience-centred. E.g., 'We did not receive the report on time; do you need assistance?' (6) Concreteness — Specific facts. E.g., 'The project will be completed by March 15.' (7) Courtesy — Polite and respectful. E.g., 'Could you please send the report at your earliest convenience?'"}
+];
+
+
+const BANKS_RAW = {
+  3: {
+    title: "Week 3 · Organisational Communication",
+    mcq: [
+      {q:"According to Alvesson (2002), communication in organisations is best described as:",opts:["The nervous system of an organisation","The social glue or life-blood of an organisation","A formal channel of information","An ICT-related phenomenon"],ans:1},
+      {q:"Davis (1953) conceptualises organisational communication as the:",opts:["Social glue of an organisation","Formal channel of information","Nervous system of an organisation","External network of an organisation"],ans:2},
+      {q:"Which of the following BEST defines organisational communication?",opts:["The transfer of data via ICT only","The flow of information among and between individuals in organizations","The management of external public relations","The formal documentation of company policies"],ans:1},
+      {q:"Internal communication within an organisation is classified into:",opts:["Formal and External","Informal and External","Formal and Informal","Upward and External"],ans:2},
+      {q:"Formal communication in an organisation involves:",opts:["The grapevine network","Unofficial messages between employees","The official flow of information prescribed by the chain of command","Rumour and gossip in the workplace"],ans:2},
+      {q:"The grapevine is BEST described as:",opts:["A formal communication network","A major informal communication channel that transmits rumours","A type of external communication","An ICT messaging software"],ans:1},
+      {q:"According to Caudron (1998), information carried by the grapevine is approximately how accurate?",opts:["25 to 45%","50 to 65%","75 to 95%","100%"],ans:2},
+      {q:"Downward communication refers to:",opts:["Flow of information from subordinates to supervisors","Flow of information laterally between equals","Flow of information from top administration to lower levels","Flow of information across departments and hierarchies"],ans:2},
+      {q:"Which type of communication consists of performance reports and grievances flowing from lower to higher levels?",opts:["Downward communication","Horizontal communication","Diagonal communication","Upward communication"],ans:3},
+      {q:"Horizontal communication occurs between people who:",opts:["Are at different hierarchical levels","Are at the same rank or department level","Work in external organisations","Manage different departments upward"],ans:1},
+      {q:"Diagonal communication is BEST defined as:",opts:["Communication between employees of the same level","Communication only through formal channels","Exchange of information across different levels and departments, cutting hierarchical lines","Communication flowing strictly downward"],ans:2},
+      {q:"Which is an example of diagonal communication?",opts:["A manager writing a memo to subordinates","Employees gossiping in the breakroom","A junior accountant emailing the head of marketing about budget allocations","Two colleagues of same rank sharing ideas"],ans:2},
+      {q:"Which of the following is NOT a form of internal communication?",opts:["Memos","Intranet","Press releases","Newsletters"],ans:2},
+      {q:"Which is a benefit of internal communication?",opts:["Increases absenteeism","Decreases employee engagement","Increases trust and commitment","Reduces innovation"],ans:2},
+      {q:"External communication covers how organisations interact with:",opts:["Only management","The world outside the organisation","Only their internal staff","Only government bodies"],ans:1},
+      {q:"Which of the following is a form of external communication?",opts:["Memos","Intranet","Press releases","Team briefings"],ans:2},
+      {q:"Which ICT component is defined as a network that uses web software internally and is protected from outside visitors?",opts:["Internet","Extranet","Intranet","Cloud"],ans:2},
+      {q:"Extranets are used to:",opts:["Connect employees within a company only","Link businesses with their suppliers and customers","Block external visitors from company systems","Replace face-to-face meetings"],ans:1},
+      {q:"Why can downward communication be problematic?",opts:["It is always informal","It can lead to information overload","It only works in small organisations","It excludes management"],ans:1},
+      {q:"Informal communication networks exist PRIMARILY because of:",opts:["The efficiency of formal networks","The limitations of formal networks","The elimination of ICT tools","Absence of management in organizations"],ans:1},
+      {q:"According to Goldhaber (1993), which communication type is important for coordinating tasks, solving problems, and resolving conflicts?",opts:["Downward communication","Upward communication","Horizontal communication","External communication"],ans:2},
+      {q:"Which statement about grapevine messages is TRUE?",opts:["They are less accurate than formal messages","They travel slowly through the organisation","They are often more accurate than formal messages","They are restricted to management only"],ans:2},
+      {q:"According to Pearson et al. (2017), effective communication in organisations significantly influences:",opts:["Personal, social, and economic advancement","Political influence and power","Physical wellbeing only","Hierarchical position only"],ans:0},
+      {q:"Which employer-sought quality is directly related to organisational communication?",opts:["Physical strength","Technical programming skills","Communication skills (verbal and written)","Accounting accuracy"],ans:2},
+      {q:"ICT communication WITHIN an organisation is carried out through all of the following EXCEPT:",opts:["Messaging software","Video conferencing software","Public advertisement billboards","Document sharing software"],ans:2},
+      {q:"Organisational communication promotes motivation because:",opts:["Employees are informed about tasks, how to perform them, and how to improve","It replaces the need for meetings","It eliminates formal structures","It focuses only on external audiences"],ans:0},
+      {q:"Which is a relevance of organisational communication?",opts:["It replaces ICT systems","It serves as a tool for socialization, orientation and controlling","It eliminates the need for managers","It reduces external communication"],ans:1},
+      {q:"Communication helps in effective decision making by:",opts:["Eliminating upward communication","Identifying and considering different initiatives from internal and external sources","Replacing all formal channels","Reducing the number of employees"],ans:1},
+      {q:"What is TRUE about the use of email and blogs in relation to the grapevine?",opts:["They have slowed grapevine communication","They have eliminated grapevine communication","They have caused grapevine news to travel even faster","They have replaced informal communication entirely"],ans:2},
+      {q:"Formal communication networks are BEST suited for handling:",opts:["Emotional disputes between employees","Rumours and gossip","Predictable and routine situations","Confidential personal matters"],ans:2},
+      {q:"Which does NOT improve organisational communication effectiveness?",opts:["Increased employee engagement","Withholding information from staff","ICT tools like video conferencing","Training programs"],ans:1},
+      {q:"When managers are open with employees and share information through formal channels, what happens to the grapevine?",opts:["It becomes the main source of all news","It usually carries only personal interest or gossip","It is completely eliminated","It becomes more inaccurate"],ans:1},
+      {q:"Which BEST describes the relationship between internal and external communication?",opts:["They are identical processes","Internal is formal; external is always informal","Both are necessary for organisational effectiveness and different purposes","External replaces internal communication"],ans:2},
+      {q:"The type of information the grapevine carries indicates:",opts:["The salary structure of the company","The health of the organisation","The quality of ICT infrastructure","The hierarchy of management"],ans:1},
+      {q:"Which is a function of external organisational communication in image building?",opts:["Using intranet for internal memos","Issuing newsletters, press releases, and media stories","Holding vertical team meetings","Posting upward communication reports"],ans:1}
+    ],
+    theory: [
+      {q:"Discuss the differences between formal and informal communication in an organisation. Provide at least TWO examples of each.",m:10},
+      {q:"Outline and explain FOUR importance of internal communication to an organisation.",m:10},
+      {q:"Explain what is meant by diagonal communication and how it differs from horizontal communication. Use relevant examples.",m:10},
+      {q:"Discuss why communication is considered the 'soul' or 'nervous system' of every organisation, citing relevant authors.",m:10},
+      {q:"Explain THREE ways in which ICT has influenced communication in modern organisations, including the role of intranets and extranets.",m:10}
+    ]
+  },
+  4: {
+    title: "Week 4 · Professional Emails & Memos",
+    mcq: [
+      {q:"What is a professional email PRIMARILY used for in business communication?",opts:["Personal entertainment","Official correspondence and information sharing in a business setting","Social media engagement","Informal gossip between colleagues"],ans:1},
+      {q:"A memo (memorandum) is BEST described as:",opts:["A form of external business communication","An informal internal document for inter-departmental communication","A social media post","A formal letter to customers"],ans:1},
+      {q:"Which is a key function of professional emails?",opts:["To share personal opinions anonymously","To facilitate official communication, record keeping, and information sharing","To replace all verbal communication","To entertain employees"],ans:1},
+      {q:"Which component is ESSENTIAL in the structure of a professional email?",opts:["Emojis and slang","Subject line, salutation, body, and closing","Informal greeting and jokes","Only the email address of the sender"],ans:1},
+      {q:"The subject line of a professional email should be:",opts:["Long and detailed, covering everything","Clear, concise, and descriptive of the email's purpose","Left blank for mystery","Written in lowercase for friendliness"],ans:1},
+      {q:"In the memo structure, the heading section typically includes all EXCEPT:",opts:["TO:","FROM:","DATE:","Customer feedback ratings"],ans:3},
+      {q:"Which BEST describes the appropriate tone for a professional email?",opts:["Casual and full of slang","Formal, polite, and respectful","Overly emotional and personal","Vague and ambiguous"],ans:1},
+      {q:"A professional email should be written with:",opts:["Lengthy paragraphs and excessive details","Clarity, conciseness, and correct grammar","Informal abbreviations like 'u' and 'lol'","No subject line"],ans:1},
+      {q:"Which demonstrates a POORLY written memo?",opts:["A memo that clearly states the policy, effective date, and instructions","A memo that says: 'Hey everyone, just letting you know there is a new policy. Talk to HR.'","A memo addressed formally to all staff with detailed information","A memo that includes the date, subject, and action required"],ans:1},
+      {q:"Why is the poorly written memo in the textbook example considered ineffective?",opts:["It is too formal","It is too long","It is vague, informal, and lacks clear explanation or next steps","It was sent to the wrong person"],ans:2},
+      {q:"Ethics in email communication includes:",opts:["Sharing confidential information freely","Forwarding private emails without consent","Maintaining confidentiality and respecting privacy","Using Bcc to spy on colleagues"],ans:2},
+      {q:"Which is a common mistake in professional email writing?",opts:["Using a clear subject line","Proofreading before sending","Using informal language and slang","Starting with a professional salutation"],ans:2},
+      {q:"In the sample email 'Request for Meeting Reschedule', what made it well-written?",opts:["It was very long and detailed","It was polite, clear, stated the reason, and offered an alternative time","It was sent without a subject line","It used casual greetings"],ans:1},
+      {q:"What is the purpose of guidelines for clarity and conciseness in professional communication?",opts:["To make emails longer and more complex","To enhance effectiveness and ensure the reader quickly understands the message","To impress readers with complex vocabulary","To fill space in the document"],ans:1},
+      {q:"Which is a best practice for email security?",opts:["Sharing passwords with colleagues","Using weak passwords for convenience","Verifying recipients before sending sensitive information","Clicking all links in received emails"],ans:2},
+      {q:"According to Guffey and Loewy (2022), which is a key principle of business communication?",opts:["Write as long as possible to show effort","Use emotional language to persuade","Essentials like clarity, completeness, and correctness in written communication","Avoid using subject lines"],ans:2},
+      {q:"A memo is primarily used for:",opts:["External customer service complaints","Internal communication within an organisation or department","Personal social correspondence","Advertising company products"],ans:1},
+      {q:"Which would be INAPPROPRIATE in a professional email closing?",opts:["Best regards","Yours sincerely","Kind regards","Catch you later, dude!"],ans:3},
+      {q:"What is a key difference between a professional email and a memo?",opts:["Emails are always longer than memos","Memos are used for internal communication while emails can be both internal and external","Memos are always sent electronically","Emails cannot be used formally"],ans:1},
+      {q:"Tone adjustment in professional communication means:",opts:["Changing fonts in the email","Adapting the language and style to suit the context and relationship with the recipient","Writing in a different language","Using more punctuation marks"],ans:1},
+      {q:"Which improves formatting in professional written communication?",opts:["Using ALL CAPS throughout","Using consistent fonts, bullet points for lists, and proper spacing","Mixing multiple font styles randomly","Avoiding paragraph breaks"],ans:1},
+      {q:"Confidentiality in email communication requires:",opts:["Sharing sensitive information on social media","Protecting private information and not forwarding confidential emails without permission","Copying all emails to all staff","Using public email accounts for business"],ans:1},
+      {q:"Which is an example of an effective subject line?",opts:["'Hi'","'Read this!'","'Request for Meeting Reschedule – Wednesday 3 PM'","'Hey'"],ans:2},
+      {q:"What does 'Reply All' abuse in professional email refer to?",opts:["Using Reply All to share a relevant update with all recipients","Unnecessarily sending responses to all recipients when only one person needs the reply","Replying promptly to all emails","Attaching files when replying"],ans:1},
+      {q:"A good memo should include all of the following EXCEPT:",opts:["The subject matter","The effective date of any changes","Instructions or next steps for employees","The personal social media handles of the sender"],ans:3},
+      {q:"Proofreading an email before sending is important because:",opts:["It makes the email longer","It ensures that grammar, tone, and content are correct and professional","It increases the email's file size","It allows you to change the recipient"],ans:1},
+      {q:"Which scenario BEST demonstrates appropriate tone in a business email?",opts:["'Hey dude, where's that report? Need it ASAP!'","'Dear Mr. Asante, I hope this message finds you well. I am following up on the requested report due today.'","'yo send me the report pls'","'Report needed. Send now.'"],ans:1},
+      {q:"The term 'phishing' in email security refers to:",opts:["Sending emails with large attachments","Fraudulent attempts to obtain sensitive information by disguising as trustworthy entities","Using the Reply All function excessively","Writing emails in multiple languages"],ans:1},
+      {q:"Which should be included in the body of a professional email?",opts:["Personal complaints unrelated to work","A clear introduction, main message, and closing statement","Random links to social media","Emoji-heavy content"],ans:1},
+      {q:"According to Potter and Hylton (2024), professional correspondence types include all EXCEPT:",opts:["Text messages","Emails","Memos and letters","Personal diaries"],ans:3},
+      {q:"'Bcc' (blind carbon copy) should be used when:",opts:["To secretly monitor colleagues' emails regularly","Protecting recipient privacy in group emails or for appropriate record keeping","To show off email skills","To send the same email to thousands of people"],ans:1},
+      {q:"Which is a final tip for writing effective professional emails and memos?",opts:["Write as fast as possible without reviewing","Keep it brief, professional, well-structured, and proofread before sending","Always use informal language to seem friendly","Avoid using a subject line"],ans:1},
+      {q:"What makes professional email communication different from personal email communication?",opts:["Professional emails are always shorter","Professional emails follow formal conventions, tone, and structure appropriate for business contexts","Personal emails are always more accurate","There is no difference"],ans:1},
+      {q:"Which is TRUE about the structure of a memo?",opts:["It includes a salutation like 'Dear Sir'","It is structured with TO, FROM, DATE, SUBJECT fields and a formal body","It always has a personal signature","It cannot be longer than one sentence"],ans:1},
+      {q:"Group exercises in business communication classes are useful because:",opts:["They reduce individual accountability","They help students practice writing skills, giving feedback, and collaborative learning","They replace the need for exams","They are only useful for extroverts"],ans:1}
+    ],
+    theory: [
+      {q:"Define a professional email and a memo. Outline FOUR key differences between them in terms of purpose, structure, and audience.",m:10},
+      {q:"Explain FOUR common mistakes students or professionals make when writing business emails and how these mistakes can be avoided.",m:10},
+      {q:"Using the sample email provided in class ('Request for Meeting Reschedule'), analyse what makes it effective. What would you change or add to improve it?",m:10},
+      {q:"Discuss the ethical considerations that should guide professionals when using email in the workplace. Include issues of confidentiality, privacy, and security.",m:10},
+      {q:"You are a UPSA student representative. Write a well-structured memo to all Level 100 Business Communication students about a change in lecture time from 8 AM to 10 AM starting next week. Include all necessary memo components.",m:10}
+    ]
+  }
+};
+
+
+
+/* ═══════════════════════════════════════════════════════
+   UNIFIED QUESTION BANKS
+═══════════════════════════════════════════════════════ */
+
+// Normalize weeks 1 & 2 into the same BANKS structure
+// using {q, opts, ans} format; theory uses {q, model}
+const BANKS = {
+  1: {
+    title: "Week 1 · Foundations of Business Communication",
+    mcqCount: 35,
+    theoryCount: 5,
+    duration: 1800, // 30 min
+    mcq: week1MCQ,
+    theory: week1Theory
+  },
+  2: {
+    title: "Week 2 · The Nature of Business Communication",
+    mcqCount: 35,
+    theoryCount: 5,
+    duration: 1800,
+    mcq: week2MCQ,
+    theory: week2Theory
+  },
+  3: {
+    title: BANKS_RAW[3].title,
+    mcqCount: 40,
+    theoryCount: 5,
+    duration: 3000, // 50 min
+    mcq: BANKS_RAW[3].mcq,
+    theory: BANKS_RAW[3].theory
+  },
+  4: {
+    title: BANKS_RAW[4].title,
+    mcqCount: 40,
+    theoryCount: 5,
+    duration: 3000,
+    mcq: BANKS_RAW[4].mcq,
+    theory: BANKS_RAW[4].theory
+  }
+};
+
+/* ═══════════════════════════════════════════════════════
+   GRADE CONTENT
+═══════════════════════════════════════════════════════ */
+const GRADE_REMARKS = {
+  A: {
+    badge: 'DISTINCTION 🌟',
+    text: `<em>Ewe:</em> "Akpe na wò! Wò ye agbagbatɔ gãtɔ!" (Thank you! You are the greatest champion!)<br><br>
+<em>Akan:</em> "Wo ye ɔkani pa ara! Onyame nhyira wo!" (You are truly great! May God bless you!)<br><br>
+<em>English:</em> You didn't just pass — you <strong>dominated</strong>. Excellence is clearly your default setting. Keep this energy ALL semester! 🏆`
+  },
+  B: {
+    badge: 'MERIT 🥈',
+    text: `<em>Ewe:</em> "Wò do nyuie! Kpɔ ŋgɔ ko si wòle ɖa!" (You did well! Just look at where you're heading!)<br><br>
+<em>Akan:</em> "Wo ye sεm paa! Fa soro kakra bio." (Very good! Just go a little higher.)<br><br>
+<em>English:</em> B is brilliant — but we both know you're sitting on an A. A few more study hours and that crown is yours! 👑`
+  },
+  C: {
+    badge: 'CREDIT 📘',
+    text: `<em>Ewe:</em> "C ne xɔ, tsi na aɖe! Ɖo nu aɖe!" (C obtained, but there's room to grow!)<br><br>
+<em>Akan:</em> "C yi, na yɛ pɛ saa! Hwehwɛ pa bio." (C is there, but you can do more!)<br><br>
+<em>English:</em> C means you CAN — but the library is literally right there. Start reading before finals! 😂📚`
+  },
+  D: {
+    badge: 'PASS ⚠️',
+    text: `<em>Ewe:</em> "Tsɔ ɖe nku! Âge gbɔ ko na aɖo eme. Dzo!" (Take note! The clock doesn't wait. Move!)<br><br>
+<em>Akan:</em> "Hu wo ade kakra! Wo betumi!" (Focus a little more! You can do it!)<br><br>
+<em>English:</em> D is technically a pass... but let's be real — your notes are collecting dust. Time to change that story! 📖💪`
+  },
+  F: {
+    badge: 'FAIL — RETRY 🔴',
+    text: `<em>Ewe:</em> "Mawu ɖo ŋu na wò! Kpe dzi, yi ɖo siwo! Gbɔna ɖa!" (God is with you! Get up, go study! Come back tomorrow!)<br><br>
+<em>Akan:</em> "Gye wo ho na sɔre san kɔ sua! Onyame na boa wo." (Take heart and go back to study!)<br><br>
+<em>English:</em> Failing is just life's way of saying your textbook needs more love. This score is <strong>not your destiny</strong> — it's your motivation. Rise, revise, and conquer! 💚`
+  }
+};
+
+const MOTIV_MSGS = [
+  { lang: "🇬🇭 Akan", text: "Wo hia atentene! Onipa a ɔba ɔsoro no ntena hɔ — Don't sit there staring at the paper like it owes you money! You've got this — write!" },
+  { lang: "🇬🇭 Ewe", text: "Loo! Ɖe alɔ si ƒe na aƒe o — Don't drop your pen now, you're almost halfway! The ancestors are watching your hustle! 💪" },
+  { lang: "🇬🇧 English", text: "Stop daydreaming about jollof rice and focus! Your CGPA won't improve by itself. Write something — ANYTHING! 📝" },
+  { lang: "🇬🇭 Akan", text: "Ɔbra nyɛ ho — Life is not easy! But this exam is easier than life itself. So why are you still struggling? FOCUS!" },
+];
+
+/* ═══════════════════════════════════════════════════════
+   APP STATE
+═══════════════════════════════════════════════════════ */
+let activeWeek = null;
+let state = {};
+let alarmCtx = null;
+let secViolations = 0;
+
+function getHubId() { return 'bgec103_w' + activeWeek; }
+
+function freshState(week) {
+  const bank = BANKS[week];
+  const mcq = [...bank.mcq];
+  shuffleArr(mcq);
+  return {
+    week,
+    student: {},
+    mcq,
+    theory: bank.theory,
+    mcqCount: bank.mcqCount,
+    answers: new Array(bank.mcqCount).fill(null),
+    theoryAnswers: new Array(bank.theoryCount).fill(''),
+    currentIdx: 0,
+    totalQ: bank.mcqCount + bank.theoryCount,
+    timeRemaining: bank.duration,
+    timerInterval: null,
+    examActive: false,
+    timeUsed: 0
+  };
+}
+
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════ */
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screenId).classList.add('active');
+}
+
+function selectWeek(week) {
+  activeWeek = week;
+  const bank = BANKS[week];
+  document.getElementById('landing-badge').textContent = `Week ${week} Examination`;
+  document.getElementById('landing-title').textContent = bank.title.replace(`Week ${week} · `, '');
+  document.getElementById('landing-sub').textContent = `BGEC 103 · Week ${week} Assessment · UPSA`;
+  document.getElementById('spec-mcq').textContent = bank.mcqCount;
+  document.getElementById('spec-th').textContent = bank.theoryCount;
+  document.getElementById('spec-time').textContent = (bank.duration / 60) + ' min';
+  goTo('landing');
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOKEN SYSTEM
+═══════════════════════════════════════════════════════ */
+function generateToken() {
+  const name = document.getElementById('reg-name').value.trim();
+  const idx = document.getElementById('reg-index').value.trim();
+  const prog = document.getElementById('reg-prog').value;
+  const err = document.getElementById('reg-error');
+  if (!name || !idx || !prog) { err.textContent = '⚠ Please complete all fields.'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  const raw = name.toUpperCase().replace(/\s/g, '').slice(0, 2) + idx.replace(/\D/g, '').slice(-3);
+  const token = (raw + Math.floor(Math.random() * 900 + 100)).toUpperCase().slice(0, 7);
+  const stored = JSON.parse(localStorage.getItem(getHubId() + '_t') || '{}');
+  stored[token] = { name, index: idx, prog, attempts: 0 };
+  localStorage.setItem(getHubId() + '_t', JSON.stringify(stored));
+  state.tempToken = token;
+  state.tempStudent = { name, index: idx, prog };
+  document.getElementById('token-text').textContent = token;
+  document.getElementById('token-display').style.display = 'block';
+}
+
+function copyToken() {
+  const t = document.getElementById('token-text').textContent;
+  navigator.clipboard.writeText(t).catch(() => {});
+  const box = document.getElementById('token-val');
+  const orig = box.style.borderColor;
+  box.style.borderColor = 'var(--green-pass)';
+  setTimeout(() => { box.style.borderColor = orig; }, 1400);
+}
+
+function proceedWithToken() { doTokenEntry(state.tempToken); }
+function loginWithToken() {
+  const t = document.getElementById('login-token').value.trim().toUpperCase();
+  doTokenEntry(t);
+}
+
+function doTokenEntry(token) {
+  const stored = JSON.parse(localStorage.getItem(getHubId() + '_t') || '{}');
+  const err = document.getElementById('token-error');
+  if (!stored[token]) {
+    if (err) { err.textContent = '❌ Token not found. Please register first.'; err.style.display = 'block'; }
+    return;
+  }
+  if (stored[token].attempts >= 3) { goTo('locked'); return; }
+  state = freshState(activeWeek);
+  state.token = token;
+  state.student = { ...stored[token] };
+  const attNum = stored[token].attempts + 1;
+  document.getElementById('attempt-num').textContent = attNum;
+  document.getElementById('student-info-preview').innerHTML =
+    `<strong>Name:</strong> ${state.student.name} &nbsp;&nbsp; <strong>ID:</strong> ${state.student.index} &nbsp;&nbsp; <strong>Programme:</strong> ${state.student.prog}<br><strong>Week:</strong> ${activeWeek} &nbsp;&nbsp; <strong>Attempt:</strong> ${attNum} of 3`;
+  goTo('instructions');
+}
+
+/* ═══════════════════════════════════════════════════════
+   START EXAM
+═══════════════════════════════════════════════════════ */
+function startExam() {
+  const stored = JSON.parse(localStorage.getItem(getHubId() + '_t') || '{}');
+  stored[state.token].attempts++;
+  localStorage.setItem(getHubId() + '_t', JSON.stringify(stored));
+  state.examActive = true;
+  state.currentIdx = 0;
+  goTo('exam');
+  renderQuestion();
+  startTimer();
+  initSecurity();
+  scheduleMotiv();
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER QUESTION
+═══════════════════════════════════════════════════════ */
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const isMCQ = idx < state.mcqCount;
+  const total = state.totalQ;
+  const answered = state.answers.filter(a => a !== null).length;
+
+  document.getElementById('q-counter').textContent = `${idx + 1} / ${total}`;
+  document.getElementById('q-num-label').textContent = isMCQ
+    ? `Q${idx + 1} of ${state.mcqCount} (MCQ)`
+    : `Q${idx + 1} of ${total} (Theory ${idx - state.mcqCount + 1} of ${state.theory.length})`;
+  document.getElementById('q-answered-label').textContent = `${answered} answered`;
+
+  const pct = ((idx) / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  const typeTag = document.getElementById('q-type-tag');
+  const qText = document.getElementById('q-text');
+  const area = document.getElementById('q-answer-area');
+  const btnNext = document.getElementById('btn-next');
+  const btnSub = document.getElementById('btn-submit');
+
+  if (isMCQ) {
+    typeTag.textContent = 'Multiple Choice';
+    const q = state.mcq[idx];
+    qText.textContent = `${idx + 1}. ${q.q}`;
+    const letters = ['A', 'B', 'C', 'D'];
+    area.innerHTML = `<div class="mcq-grid">${q.opts.map((opt, i) =>
+      `<div class="mcq-opt ${state.answers[idx] === i ? 'selected' : ''}" onclick="selectMCQ(${i})">
+        <div class="opt-index">${letters[i]}</div>
+        <span>${opt}</span>
+      </div>`
+    ).join('')}</div>`;
+    btnNext.style.display = idx < total - 1 ? 'inline-flex' : 'none';
+    btnSub.style.display = idx === total - 1 ? 'inline-flex' : 'none';
+  } else {
+    const ti = idx - state.mcqCount;
+    const q = state.theory[ti];
+    typeTag.textContent = `Theory / Essay — Question ${ti + 1}`;
+    qText.textContent = `${idx + 1}. ${q.q}`;
+    area.innerHTML = `
+      <div class="theory-note">✍️ Write a comprehensive answer. This will be reviewed by your lecturer. Model answers are provided in your results.</div>
+      <textarea class="theory-ta" id="theory-ta-${ti}" placeholder="Type your answer here..." oninput="saveTheory(${ti})">${state.theoryAnswers[ti] || ''}</textarea>
+      <span class="char-note" id="char-note-${ti}">${(state.theoryAnswers[ti] || '').length} characters</span>`;
+    btnNext.style.display = idx < total - 1 ? 'inline-flex' : 'none';
+    btnSub.style.display = idx === total - 1 ? 'inline-flex' : 'none';
+  }
+}
+
+function selectMCQ(i) {
+  if (state.currentIdx >= state.mcqCount) return;
+  state.answers[state.currentIdx] = i;
+  document.querySelectorAll('.mcq-opt').forEach((el, j) => el.classList.toggle('selected', j === i));
+}
+
+function saveTheory(ti) {
+  const el = document.getElementById(`theory-ta-${ti}`);
+  if (el) {
+    state.theoryAnswers[ti] = el.value;
+    const cn = document.getElementById(`char-note-${ti}`);
+    if (cn) cn.textContent = el.value.length + ' characters';
+  }
+}
+
+function nextQuestion() {
+  const idx = state.currentIdx;
+  if (idx < state.mcqCount && state.answers[idx] === null) {
+    alert('⚠ Please select an answer before proceeding. MCQ questions cannot be skipped.');
+    return;
+  }
+  if (idx >= state.mcqCount) saveTheory(idx - state.mcqCount);
+  state.currentIdx++;
+  renderQuestion();
+}
+
+function confirmSubmit() {
+  if (state.currentIdx >= state.mcqCount) saveTheory(state.currentIdx - state.mcqCount);
+  const unanswered = state.answers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `⚠ You have ${unanswered} unanswered MCQ question(s).\n\nSubmit anyway?`
+    : '✅ Submit your examination now?';
+  if (confirm(msg)) submitExam();
+}
+
+/* ═══════════════════════════════════════════════════════
+   TIMER
+═══════════════════════════════════════════════════════ */
+function startTimer() {
+  updateClock();
+  state.timerInterval = setInterval(() => {
+    state.timeRemaining--;
+    if (state.timeRemaining <= 0) {
+      state.timeRemaining = 0;
+      clearInterval(state.timerInterval);
+      submitExam();
+      return;
+    }
+    updateClock();
+    const total = BANKS[activeWeek].duration;
+    document.getElementById('progress-fill').style.width = ((state.currentIdx / state.totalQ) * 100) + '%';
+    if (state.timeRemaining <= 180) document.getElementById('timer-display').classList.add('urgent');
+  }, 1000);
+}
+
+function updateClock() {
+  const m = Math.floor(state.timeRemaining / 60);
+  const s = state.timeRemaining % 60;
+  document.getElementById('timer-display').textContent =
+    `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SUBMIT & RESULTS
+═══════════════════════════════════════════════════════ */
+function submitExam() {
+  if (!state.examActive) return;
+  state.examActive = false;
+  clearInterval(state.timerInterval);
+  state.timeUsed = BANKS[activeWeek].duration - state.timeRemaining;
+  deactivateSecurity();
+
+  const correct = state.answers.reduce((acc, ans, i) => acc + (ans === state.mcq[i].ans ? 1 : 0), 0);
+  const pct = Math.round((correct / state.mcqCount) * 100);
+  const grade = pct >= 80 ? 'A' : pct >= 70 ? 'B' : pct >= 60 ? 'C' : pct >= 50 ? 'D' : 'F';
+  const tm = Math.floor(state.timeUsed / 60);
+  const ts = state.timeUsed % 60;
+
+  buildResults(correct, pct, grade, tm, ts);
+  goTo('results');
+}
+
+function buildResults(correct, pct, grade, tm, ts) {
+  const bank = BANKS[activeWeek];
+  document.getElementById('result-course-title').textContent =
+    `BGEC 103 — ${bank.title}`;
+
+  // Student table
+  document.getElementById('student-result-table').innerHTML = `
+    <tr><td>Student Name</td><td>${state.student.name}</td></tr>
+    <tr><td>Student ID</td><td>${state.student.index}</td></tr>
+    <tr><td>Programme</td><td>${state.student.prog}</td></tr>
+    <tr><td>Examination</td><td>${bank.title}</td></tr>`;
+
+  // Score panel
+  document.getElementById('grade-letter').textContent = grade;
+  document.getElementById('grade-badge-text').textContent = GRADE_REMARKS[grade].badge;
+  document.getElementById('stat-score').textContent = `${correct}/${state.mcqCount}`;
+  document.getElementById('stat-pct').textContent = pct + '%';
+  document.getElementById('stat-time').textContent = `${String(tm).padStart(2,'0')}:${String(ts).padStart(2,'0')}`;
+
+  // Grade remark
+  document.getElementById('grade-remark-text').innerHTML = GRADE_REMARKS[grade].text;
+
+  // MCQ breakdown
+  const bd = document.getElementById('mcq-breakdown');
+  bd.innerHTML = '';
+  state.mcq.forEach((q, i) => {
+    const userAns = state.answers[i];
+    const correct_ans = q.ans;
+    const ok = userAns === correct_ans;
+    const div = document.createElement('div');
+    div.className = 'ans-row ' + (ok ? 'ans-ok' : 'ans-err');
+    div.innerHTML = `
+      <div class="ar-q">${i + 1}. ${q.q}</div>
+      <div class="ar-yours">Your answer: ${userAns !== null ? q.opts[userAns] : '⚠ Not answered'} ${ok ? '✅' : '❌'}</div>
+      ${!ok ? `<div class="ar-correct">✅ Correct: ${q.opts[correct_ans]}</div>` : ''}`;
+    bd.appendChild(div);
+  });
+
+  // Theory section
+  const tr = document.getElementById('theory-review-section');
+  tr.innerHTML = `<div class="marking-head">✍️ Theory Questions — Submitted Answers &amp; Model Answers</div>
+    <p style="font-size:0.82rem;color:var(--text-secondary);font-style:italic;margin-bottom:14px;">Theory answers are forwarded to your lecturer for marking. Model answers are provided for self-assessment only.</p>`;
+  state.theory.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'theory-q-block';
+    div.innerHTML = `
+      <div class="tqb-head">Theory Question ${i + 1} of ${state.theory.length} &nbsp;·&nbsp; ${q.m || 10} marks</div>
+      <div class="tqb-question">${q.q}</div>
+      <div class="tqb-answer">${state.theoryAnswers[i] ? `Your answer: "${state.theoryAnswers[i]}"` : '<em>No answer submitted.</em>'}</div>
+      <div class="tqb-model"><strong>📖 Model Answer / Marking Guide</strong>${q.model || q.m ? (q.model || 'See course materials for full model answer.') : 'See course materials for full model answer.'}</div>`;
+    tr.appendChild(div);
+  });
+
+  window._lastResult = { correct, pct, grade, tm, ts };
+}
+
+function shareWhatsApp() {
+  const r = window._lastResult;
+  const bank = BANKS[activeWeek];
+  const wrong = state.mcq.map((q, i) => {
+    if (state.answers[i] !== q.ans)
+      return `Q${i+1}: ${q.q}\n→ Yours: ${state.answers[i] !== null ? q.opts[state.answers[i]] : 'None'}\n→ Correct: ${q.opts[q.ans]}`;
+    return null;
+  }).filter(Boolean).slice(0, 8).join('\n\n');
+
+  const msg = `📋 *BGEC 103 — Business Communication*\n*${bank.title}*\n\n` +
+    `👤 *Name:* ${state.student.name}\n🆔 *ID:* ${state.student.index}\n📚 *Programme:* ${state.student.prog}\n` +
+    `⏱️ *Time Used:* ${String(r.tm).padStart(2,'0')}:${String(r.ts).padStart(2,'0')}\n` +
+    `📊 *MCQ Score:* ${r.correct}/${state.mcqCount} (${r.pct}%)\n🏆 *Grade:* ${r.grade} — ${GRADE_REMARKS[r.grade].badge}\n\n` +
+    `❌ *MCQ Errors (Top 8):*\n${wrong}\n\n_Powered by HangOut Publications × UPSA_`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg));
+}
+
+/* ═══════════════════════════════════════════════════════
+   SECURITY
+═══════════════════════════════════════════════════════ */
+function initSecurity() {
+  secViolations = 0;
+  document.addEventListener('visibilitychange', onVisChange);
+  window.addEventListener('blur', onWindowBlur);
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', onKeyDown);
+  document.addEventListener('copy', e => e.preventDefault());
+  document.addEventListener('paste', e => e.preventDefault());
+  document.addEventListener('cut', e => e.preventDefault());
+  document.addEventListener('selectstart', e => {
+    if (document.getElementById('screen-exam').classList.contains('active')) e.preventDefault();
+  });
+}
+
+function deactivateSecurity() {
+  document.removeEventListener('visibilitychange', onVisChange);
+  window.removeEventListener('blur', onWindowBlur);
+}
+
+function onVisChange() {
+  if (document.hidden && document.getElementById('screen-exam').classList.contains('active')) triggerAlert('Tab Switch');
+}
+function onWindowBlur() {
+  if (document.getElementById('screen-exam').classList.contains('active')) triggerAlert('Window Blur');
+}
+function onKeyDown(e) {
+  if (!document.getElementById('screen-exam').classList.contains('active')) return;
+  if (e.key === 'F12' || (e.ctrlKey && ['u','c','p','s','a','i','j'].includes(e.key.toLowerCase()))) {
+    e.preventDefault(); triggerAlert('Keyboard Shortcut');
+  }
+}
+
+function triggerAlert(reason) {
+  secViolations++;
+  playAlarm();
+  document.getElementById('sec-alert').classList.add('show');
+  const log = JSON.parse(localStorage.getItem(getHubId() + '_log') || '[]');
+  log.push({ student: state.student.name, reason, week: activeWeek, time: new Date().toISOString() });
+  localStorage.setItem(getHubId() + '_log', JSON.stringify(log));
+  if (secViolations >= 3) { setTimeout(() => submitExam(), 2000); }
+}
+
+function dismissAlert() { document.getElementById('sec-alert').classList.remove('show'); }
+
+function playAlarm() {
+  try {
+    if (!alarmCtx) alarmCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = alarmCtx;
+    [880, 1200, 800, 1500].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.connect(g); g.connect(ctx.destination);
+      osc.frequency.value = freq; osc.type = 'sawtooth';
+      const t = ctx.currentTime + i * 0.14;
+      g.gain.setValueAtTime(0.35, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+      osc.start(t); osc.stop(t + 0.4);
+    });
+  } catch (e) {}
+}
+
+/* ═══════════════════════════════════════════════════════
+   MID-EXAM MOTIVATION
+═══════════════════════════════════════════════════════ */
+function scheduleMotiv() {
+  const total = BANKS[activeWeek].duration;
+  [Math.floor(total * 0.4), Math.floor(total * 0.7)].forEach(t => {
+    setTimeout(() => {
+      if (state.examActive && document.getElementById('screen-exam').classList.contains('active')) showMotiv();
+    }, (total - t) * 1000);
+  });
+}
+
+function showMotiv() {
+  const m = MOTIV_MSGS[Math.floor(Math.random() * MOTIV_MSGS.length)];
+  document.getElementById('motiv-lang').textContent = m.lang;
+  document.getElementById('motiv-quote').textContent = m.text;
+  document.getElementById('motiv-modal').classList.add('show');
+}
+function closeMotiv() { document.getElementById('motiv-modal').classList.remove('show'); }
+
+
+</script>
+</body>
+</html>
